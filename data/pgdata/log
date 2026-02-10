@@ -1,0 +1,33 @@
+2026-02-10 22:46:19.705 IST [70875] LOG:  starting PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit
+2026-02-10 22:46:19.705 IST [70875] LOG:  listening on Unix socket "/Users/shashankabr/Documents/Assets/production_rag/data/pgdata/.s.PGSQL.5432"
+2026-02-10 22:46:19.709 IST [70879] LOG:  database system was shut down at 2026-02-10 22:46:19 IST
+2026-02-10 22:46:19.711 IST [70875] LOG:  database system is ready to accept connections
+2026-02-10 22:46:21.918 IST [70875] LOG:  received fast shutdown request
+2026-02-10 22:46:21.918 IST [70875] LOG:  aborting any active transactions
+2026-02-10 22:46:21.919 IST [70875] LOG:  background worker "logical replication launcher" (PID 70882) exited with exit code 1
+2026-02-10 22:46:21.919 IST [70877] LOG:  shutting down
+2026-02-10 22:46:21.919 IST [70877] LOG:  checkpoint starting: shutdown immediate
+2026-02-10 22:46:21.927 IST [70877] LOG:  checkpoint complete: wrote 267 buffers (1.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.004 s, total=0.009 s; sync files=93, longest=0.001 s, average=0.001 s; distance=803 kB, estimate=803 kB; lsn=0/156B980, redo lsn=0/156B980
+2026-02-10 22:46:21.929 IST [70875] LOG:  database system is shut down
+2026-02-10 22:49:43.900 IST [72075] LOG:  starting PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit
+2026-02-10 22:49:43.900 IST [72075] LOG:  listening on Unix socket "/Users/shashankabr/Documents/Assets/production_rag/data/pgdata/.s.PGSQL.5432"
+2026-02-10 22:49:43.904 IST [72078] LOG:  database system was shut down at 2026-02-10 22:46:21 IST
+2026-02-10 22:49:43.907 IST [72075] LOG:  database system is ready to accept connections
+2026-02-10 22:51:34.793 IST [72075] LOG:  received fast shutdown request
+2026-02-10 22:51:34.793 IST [72075] LOG:  aborting any active transactions
+2026-02-10 22:51:34.797 IST [72075] LOG:  background worker "logical replication launcher" (PID 72081) exited with exit code 1
+2026-02-10 22:51:34.798 IST [72076] LOG:  shutting down
+2026-02-10 22:51:34.798 IST [72076] LOG:  checkpoint starting: shutdown immediate
+2026-02-10 22:51:34.832 IST [72076] LOG:  checkpoint complete: wrote 328 buffers (2.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.032 s, sync=0.002 s, total=0.034 s; sync files=38, longest=0.001 s, average=0.001 s; distance=2268 kB, estimate=2268 kB; lsn=0/17A2AF8, redo lsn=0/17A2AF8
+2026-02-10 22:51:34.836 IST [72075] LOG:  database system is shut down
+2026-02-10 22:51:56.987 IST [72855] LOG:  starting PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit
+2026-02-10 22:51:56.987 IST [72855] LOG:  listening on Unix socket "/Users/shashankabr/Documents/Assets/production_rag/data/pgdata/.s.PGSQL.5432"
+2026-02-10 22:51:56.990 IST [72858] LOG:  database system was shut down at 2026-02-10 22:51:34 IST
+2026-02-10 22:51:56.993 IST [72855] LOG:  database system is ready to accept connections
+2026-02-10 22:54:50.795 IST [72855] LOG:  received fast shutdown request
+2026-02-10 22:54:50.796 IST [72855] LOG:  aborting any active transactions
+2026-02-10 22:54:50.799 IST [72855] LOG:  background worker "logical replication launcher" (PID 72861) exited with exit code 1
+2026-02-10 22:54:50.801 IST [72856] LOG:  shutting down
+2026-02-10 22:54:50.802 IST [72856] LOG:  checkpoint starting: shutdown immediate
+2026-02-10 22:54:50.845 IST [72856] LOG:  checkpoint complete: wrote 107 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.001 s, total=0.044 s; sync files=15, longest=0.001 s, average=0.001 s; distance=416 kB, estimate=416 kB; lsn=0/180AE80, redo lsn=0/180AE80
+2026-02-10 22:54:50.846 IST [72855] LOG:  database system is shut down

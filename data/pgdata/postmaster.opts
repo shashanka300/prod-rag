@@ -1,0 +1,1 @@
+/Users/shashankabr/Documents/Assets/production_rag/.venv/lib/python3.11/site-packages/pgserver/pginstall/bin/postgres "-D" "/Users/shashankabr/Documents/Assets/production_rag/data/pgdata" "-h" "" "-k" "/Users/shashankabr/Documents/Assets/production_rag/data/pgdata"
