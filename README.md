@@ -425,14 +425,6 @@ python -c "from src.llm.watsonx_client import get_watsonx_client; client = get_w
 
 ---
 
-## 📚 Documentation
-
-- **COMPLETE_BLOG_POST.md** - Comprehensive guide (1,450 lines)
-- **PROJECT_STRUCTURE.md** - Clean project organization
-- **TECHNICAL_SPECIFICATION.md** - Technical details
-- **.env.example** - Configuration template
-
----
 
 ## 🔄 Complete Workflow
 
@@ -497,25 +489,6 @@ docker run -d \
   production-rag:latest
 ```
 
----
-
-## 🎓 Learning Resources
-
-### Key Concepts
-- **RAG**: Retrieval-Augmented Generation
-- **pgvector**: PostgreSQL extension for vector similarity search
-- **LangGraph**: Framework for building stateful multi-agent applications
-- **Langfuse**: LLM observability and tracing platform
-- **Watson.ai**: IBM's enterprise LLM service
-
-### Technical Deep Dives
-- Vector embeddings and similarity search
-- Hybrid search strategies (semantic + keyword)
-- Multi-agent orchestration patterns
-- LLM validation techniques
-- Production RAG best practices
-
----
 
 ## 🤝 Contributing
 
@@ -526,27 +499,6 @@ Key areas for contribution:
 - Evaluation metrics
 - Performance optimizations
 
----
 
-## 📝 License
-
-[Your License Here]
-
----
-
-## 🙏 Acknowledgments
-
-- **IBM Watson.ai** - LLM provider
-- **Docling** - Document processing
-- **LangGraph** - Multi-agent orchestration
-- **Langfuse** - Observability platform
-- **pgserver** - Embedded PostgreSQL
-- **sentence-transformers** - Embedding models
-
----
-
-**Status**: Production Ready  
-**Last Updated**: 2026-02-10  
-**Version**: 1.0.0
 
 For detailed implementation guide, see **COMPLETE_BLOG_POST.md** (1,450 lines with step-by-step instructions, challenges, and solutions).
