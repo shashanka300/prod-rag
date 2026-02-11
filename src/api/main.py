@@ -19,6 +19,7 @@ from src.embeddings.qwen_embedder import embed_documents
 from src.database.postgres_client import get_postgres_client
 from src.monitoring.langfuse_client import LangfuseSpan
 from src.config.settings import settings
+from src.cache.redis_client import get_redis_client
 
 # Create FastAPI app
 app = FastAPI(
@@ -229,6 +230,38 @@ async def get_document(document_id: str):
         return document
     except HTTPException:
         raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/cache/stats", response_model=Dict[str, Any])
+async def get_cache_stats():
+    """Get Redis cache statistics"""
+    try:
+        redis_client = get_redis_client()
+        stats = redis_client.get_stats()
+        return stats
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.delete("/cache/clear")
+async def clear_cache(pattern: str = "rag_query:*"):
+    """
+    Clear cache entries matching pattern
+    
+    Args:
+        pattern: Redis key pattern (default: "rag_query:*" clears all query caches)
+    """
+    try:
+        redis_client = get_redis_client()
+        deleted = redis_client.clear_pattern(pattern)
+        return {
+            "status": "success",
+            "pattern": pattern,
+            "deleted_keys": deleted,
+            "message": f"Cleared {deleted} cache entries"
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

@@ -16,6 +16,10 @@ from src.graph.nodes import (
     should_validate,
     check_validation
 )
+from src.cache.redis_client import get_redis_client
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def create_rag_workflow() -> StateGraph:
@@ -141,8 +145,34 @@ def run_rag_query_sync(
     session_id: str = None
 ) -> dict:
     """
-    Synchronous version of run_rag_query
+    Synchronous version of run_rag_query with Redis caching
+    
+    Caching Strategy:
+    - Cache key is generated from query text (SHA256 hash)
+    - Cached results include: response, sources, confidence_score, validation_results
+    - Cache TTL: 1 hour (3600 seconds)
+    - Cache is bypassed if ENABLE_CACHING=false in settings
+    
+    Cache Hit: Returns cached result immediately (saves ~2-5 seconds per query)
+    Cache Miss: Executes full RAG pipeline and caches result
     """
+    redis_client = get_redis_client()
+    
+    # Generate cache key from query
+    cache_key = redis_client._generate_cache_key(query, prefix="rag_query")
+    
+    # Try to get from cache
+    cached_result = redis_client.get(cache_key)
+    if cached_result is not None:
+        logger.info(f"✓ Cache HIT for query: {query[:50]}...")
+        # Add cache metadata
+        cached_result["metadata"]["from_cache"] = True
+        cached_result["metadata"]["cache_key"] = cache_key
+        return cached_result
+    
+    logger.info(f"✗ Cache MISS for query: {query[:50]}...")
+    
+    # Execute workflow
     workflow = get_rag_workflow()
     
     initial_state = {
@@ -172,6 +202,24 @@ def run_rag_query_sync(
     }
     
     result = workflow.invoke(initial_state)
+    
+    # Prepare cacheable result (exclude large/unnecessary fields)
+    cacheable_result = {
+        "query": result.get("query"),
+        "response": result.get("response"),
+        "sources": result.get("sources", []),
+        "confidence_score": result.get("confidence_score", 0.0),
+        "validation_results": result.get("validation_results", {}),
+        "query_type": result.get("query_type"),
+        "metadata": {
+            "from_cache": False,
+            "cache_key": cache_key,
+            "cached_at": None
+        }
+    }
+    
+    # Cache the result (TTL: 1 hour)
+    redis_client.set(cache_key, cacheable_result, ttl=3600)
     
     return result
 
